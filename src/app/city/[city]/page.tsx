@@ -126,9 +126,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `Tiffin Service in ${cityName} – Home Cooked Meals from PKR ${meta.priceFrom}`,
         description: meta.description,
         robots: {
-            index: hasKitchens,
+            index: true,
             follow: true,
-            googleBot: { index: hasKitchens, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+            googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
         },
         alternates: {
             canonical: `${BASE_URL}/city/${city.toLowerCase()}`,

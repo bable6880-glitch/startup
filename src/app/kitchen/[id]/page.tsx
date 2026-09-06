@@ -66,6 +66,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
                 cityName,
                 kitchen.name,
             ].filter(Boolean),
+            robots: {
+                index: true,
+                follow: true,
+                googleBot: {
+                    index: true,
+                    follow: true,
+                    'max-image-preview': 'large',
+                    'max-snippet': -1,
+                },
+            },
             alternates: {
                 canonical: `https://smarttiffinfood.vercel.app/kitchen/${kitchen.slug ?? id}`,
             },
@@ -75,9 +85,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
                 type: "website",
                 siteName: "Smart Tiffin",
                 url: `https://smarttiffinfood.vercel.app/kitchen/${kitchen.slug ?? id}`,
-                ...(kitchen.coverImageUrl ? { images: [{ url: kitchen.coverImageUrl }] } : {}),
+                ...(kitchen.coverImageUrl ? { images: [{ url: kitchen.coverImageUrl, width: 1200, height: 630, alt: title }] } : {}),
+            },
+            twitter: {
+                card: 'summary_large_image',
+                title,
+                description,
             },
         };
+
     } catch {
         return { title: "Kitchen Not Found" };
     }
