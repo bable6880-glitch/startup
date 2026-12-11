@@ -75,13 +75,6 @@ export default function PlatformReviewWidget() {
 
     if (!stats) return null;
 
-    const formatKitchenCount = (n: number): string => {
-        if (n >= 1000) return `${Math.floor(n / 1000)}K+`;
-        if (n >= 100) return `${Math.floor(n / 100) * 100}+`;
-        if (n >= 10) return `${Math.floor(n / 10) * 10}+`;
-        return String(n);
-    };
-
     const mappedTestimonials = stats.recentReviews.map(r => ({
         id: r.id,
         name: r.user.name || "Anonymous",
@@ -92,16 +85,16 @@ export default function PlatformReviewWidget() {
     }));
 
     const derivedStats = [
-        { value: stats.totalReviews >= 100 ? "100+" : stats.totalReviews, label: "Happy Customers" },
+        { value: stats.totalReviews, label: stats.totalReviews === 1 ? "Review" : "Reviews" },
         { value: stats.averageRating.toFixed(1), label: "Average Rating" },
-        { value: kitchenCount != null ? formatKitchenCount(kitchenCount) : "—", label: "Active Kitchens" },
+        { value: kitchenCount != null ? kitchenCount : "—", label: "Active Kitchens" },
     ];
     return (
         <div id="platform-reviews" className="relative w-full overflow-hidden">
             <ClientsSection
-                tagLabel="Real Voices"
-                title="Loved by thousands across Pakistan"
-                description="Our platform connects passionate home chefs with hungry professionals, creating a secure marketplace of authentic meals."
+                tagLabel="Customer Reviews"
+                title="Reviews from Smart Tiffin users"
+                description="Feedback from customers ordering daily lunch, tiffin and homemade meals from local cooks on Smart Tiffin."
                 stats={derivedStats}
                 testimonials={mappedTestimonials}
                 primaryActionLabel="Write a Review"

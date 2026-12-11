@@ -6,7 +6,7 @@ import { ReportButton } from "@/components/kitchen/ReportButton";
 import { KitchenHeader } from "@/components/kitchen/KitchenHeader";
 import { ClientOrderBanner } from "@/components/kitchen/ClientOrderBanner";
 import { getKitchenById, getKitchenBySlug } from "@/services/kitchen.service";
-import { redirect } from "next/navigation";
+import { redirect, notFound, unstable_rethrow } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildKitchenSchema, buildBreadcrumbSchema } from "@/lib/seo/schemas";
 import { getMealsByKitchen } from "@/services/menu.service";
@@ -50,22 +50,17 @@ type ReviewData = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { id } = await params;
     try {
-        const kitchen = await getKitchenById(id);
+        const kitchen = await getKitchen(id);
+        // Real HTTP 404 (not a 200 "soft 404") so Google drops dead kitchen URLs cleanly.
+        // Metadata is resolved before the response for crawlers, so this sets the status code.
+        if (!kitchen) notFound();
         const cityName = kitchen.city || "Pakistan";
-        const title = `${kitchen.name} – Home Cooked Food in ${cityName} | Smart Tiffin`;
-        const description = `Order fresh home cooked food from ${kitchen.name} in ${cityName}. Affordable meal delivery and monthly tiffin service. View menu, reviews, and place your order today.`;
+        const locationLabel = [kitchen.area, cityName].filter(Boolean).join(", ");
+        const title = `${kitchen.name} – Home Kitchen & Tiffin Service in ${locationLabel} | Smart Tiffin`;
+        const description = `Order homemade food and tiffin from ${kitchen.name} in ${locationLabel}. View menu, service area and contact the cook directly on Smart Tiffin.`;
         return {
-            title,
+            title: { absolute: title },
             description,
-            keywords: [
-                "tiffin service",
-                "home cooked food",
-                "meal delivery",
-                "monthly tiffin service",
-                `home cooked food delivery ${cityName}`,
-                cityName,
-                kitchen.name,
-            ].filter(Boolean),
             robots: {
                 index: true,
                 follow: true,
@@ -94,8 +89,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             },
         };
 
-    } catch {
-        return { title: "Kitchen Not Found" };
+    } catch (err) {
+        unstable_rethrow(err); // let notFound() propagate instead of being swallowed
+        return {
+            title: { absolute: "Kitchen Not Found | Smart Tiffin" },
+            robots: { index: false, follow: true },
+        };
     }
 }
 
@@ -236,17 +235,7 @@ async function getActivePotluck(kitchenId: string) {
 async function KitchenContent({ id }: { id: string }) {
     const kitchen = await getKitchen(id);
 
-    if (!kitchen) {
-        return (
-            <div className="text-center py-20">
-                <span className="text-5xl block mb-4">😕</span>
-                <h2 className="text-xl font-semibold text-neutral-700 dark:text-neutral-300">Kitchen not found</h2>
-                <Link href="/explore" className="mt-4 inline-block text-primary-600 hover:underline">
-                    ← Back to Explore
-                </Link>
-            </div>
-        );
-    }
+    if (!kitchen) notFound();
 
     // 301 Redirect to slug if accessed via UUID
     const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

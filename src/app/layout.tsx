@@ -32,7 +32,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_PK',
-    url: 'https://smarttiffinfood.vercel.app',
     siteName: 'Smart Tiffin',
     title: 'Smart Tiffin | Pakistan\'s Homemade Food Marketplace',
     description: 'Discover trusted tiffin services and homemade food delivery across Pakistan.',
@@ -51,9 +50,8 @@ export const metadata: Metadata = {
     description: 'Find tiffin services and homemade food delivery across Pakistan.',
     images: ['/og-image.jpg'],
   },
-  alternates: {
-    canonical: 'https://smarttiffinfood.vercel.app',
-  },
+  // NO site-wide canonical here: it is inherited by every page that doesn't set its own,
+  // which tells Google those pages are duplicates of the homepage. Each page sets its own.
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ?? 'pc-7mt4zNiUbk0CsFxXoqMybykQ9ZbZH-GJpFgevx94',
   },

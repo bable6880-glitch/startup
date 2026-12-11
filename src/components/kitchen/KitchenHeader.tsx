@@ -87,7 +87,7 @@ export function KitchenHeader({ kitchen }: KitchenHeaderProps) {
             <div className="flex items-start justify-between gap-4 flex-wrap pr-12">
                 <div className="flex items-center gap-3 flex-wrap">
                     <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-neutral-50">
-                        Tiffin Service & Home Cooked Food by {kitchen.name}
+                        {kitchen.name} – Home Kitchen &amp; Tiffin Service in {[kitchen.area, kitchen.city].filter(Boolean).join(", ") || "Pakistan"}
                     </h1>
                     {kitchen.planId && (
                         <div className="mt-1 sm:mt-0">

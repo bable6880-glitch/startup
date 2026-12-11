@@ -2,25 +2,19 @@
 
 import { useEffect, useState } from "react";
 
-type PlatformStats = {
+export type PlatformStats = {
     kitchens: number;
     meals: number;
     customers: number;
     orders: number;
     reviews: number;
     cities: number;
+    cityCounts?: Record<string, number>;
 };
 
-function formatStat(n: number): string {
-    if (n >= 1000) return `${Math.floor(n / 1000)}K+`;
-    if (n >= 100) return `${Math.floor(n / 100) * 100}+`;
-    if (n >= 10) return `${Math.floor(n / 10) * 10}+`;
-    return String(n);
-}
-
-export default function HomepageDynamicStats() {
-    const [stats, setStats] = useState<PlatformStats | null>(null);
-    const [loading, setLoading] = useState(true);
+export default function HomepageDynamicStats({ initialStats }: { initialStats?: PlatformStats | null }) {
+    const [stats, setStats] = useState<PlatformStats | null>(initialStats ?? null);
+    const [loading, setLoading] = useState(!initialStats);
 
     useEffect(() => {
         fetch("/api/stats")
@@ -34,10 +28,9 @@ export default function HomepageDynamicStats() {
 
     const items = stats
         ? [
-              { value: formatStat(stats.kitchens), label: "Active Kitchens" },
-              { value: formatStat(stats.customers), label: "Happy Customers" },
-              { value: `${stats.cities}`, label: "Cities" },
-              { value: formatStat(stats.meals), label: "Meals Available" },
+              { value: String(stats.kitchens), label: stats.kitchens === 1 ? "Kitchen" : "Kitchens" },
+              { value: String(stats.cities), label: stats.cities === 1 ? "City with kitchens" : "Cities with kitchens" },
+              { value: String(stats.reviews), label: stats.reviews === 1 ? "Review" : "Reviews" },
           ]
         : null;
 
@@ -48,10 +41,10 @@ export default function HomepageDynamicStats() {
         >
             {loading ? (
                 <>
-                    {[1, 2, 3, 4].map((i) => (
+                    {[1, 2, 3].map((i) => (
                         <div key={i} className="min-w-[80px]">
                             <div className="mx-auto h-7 w-16 rounded-lg bg-primary-200/50 animate-pulse dark:bg-primary-800/30 mb-1" />
-                            <div className="mx-auto h-4 w-20 rounded bg-neutral-200 animate-pulse dark:bg-neutral-700" />
+                            <div className="mx-auto h-4 w-24 rounded bg-neutral-200 animate-pulse dark:bg-neutral-700" />
                         </div>
                     ))}
                 </>

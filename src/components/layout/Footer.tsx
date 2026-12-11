@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const cities = ["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Faisalabad", "Multan"];
+const cities = ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad"];
 
 export default function Footer() {
     return (

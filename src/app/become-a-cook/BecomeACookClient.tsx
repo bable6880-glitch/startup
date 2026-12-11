@@ -161,9 +161,9 @@ export default function BecomeACookPage() {
                 <div className="w-full max-w-md text-center animate-slide-up">
                     <div className="rounded-2xl border border-neutral-200/60 bg-white p-8 shadow-lg dark:bg-neutral-800 dark:border-neutral-700">
                         <span className="text-5xl block mb-4">👨‍🍳</span>
-                        <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-50">
+                        <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-50">
                             Become a Cook
-                        </h1>
+                        </h2>
                         <p className="mt-2 text-neutral-500 dark:text-neutral-400">
                             Sign in to register your home kitchen and start serving delicious
                             food
@@ -220,9 +220,9 @@ export default function BecomeACookPage() {
         <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 lg:px-8">
             {/* Header */}
             <div className="text-center mb-8">
-                <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-50">
+                <h2 className="text-3xl font-bold text-neutral-900 dark:text-neutral-50">
                     Register Your Kitchen
-                </h1>
+                </h2>
                 <p className="mt-2 text-neutral-500 dark:text-neutral-400">
                     Set up your profile and start accepting orders
                 </p>

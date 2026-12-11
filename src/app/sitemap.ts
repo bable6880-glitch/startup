@@ -9,6 +9,13 @@ import { BASE_URL } from '@/config/site'
 // wasting compute and making lastmod timestamps meaningless).
 export const revalidate = 3600
 
+// Cities that stay out of the sitemap (and are noindex) until they have enough live kitchens
+const MIN_KITCHENS_FOR_INDEX: Record<string, number> = {
+  multan: 2,
+  rawalpindi: 2,
+  faisalabad: 2,
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // ══ STATIC PAGES ══
@@ -27,7 +34,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${BASE_URL}/become-a-cook`,
-      lastModified: new Date('2025-01-01'),
+      lastModified: new Date('2026-12-11'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/monthly-tiffin-plans`,
+      lastModified: new Date('2026-12-11'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/office-lunch-delivery`,
+      lastModified: new Date('2026-12-11'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/tiffin-service-for-students`,
+      lastModified: new Date('2026-12-11'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -37,12 +62,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.6,
     },
-    {
-      url: `${BASE_URL}/premium`,
-      lastModified: new Date('2025-01-01'),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
+    // /premium is NOT listed: it redirects to the private /dashboard/subscription page,
+    // and sitemaps must only contain final, indexable 200 URLs.
     {
       url: `${BASE_URL}/terms`,
       lastModified: new Date('2025-01-01'),
@@ -58,8 +79,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   // ══ CITY PAGES ══
-  // Primary local SEO targets — highest priority after homepage
-  const activeCitiesSet = new Set<string>();
+  // Primary local SEO targets — only include cities with sufficient active kitchens
+  const cityKitchenCounts = new Map<string, number>();
   let kitchenPages: MetadataRoute.Sitemap = [];
 
   try {
@@ -74,6 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .where(
         and(
           eq(kitchens.status, 'ACTIVE'),
+          isNull(kitchens.deletedAt),
           or(
             isNull(kitchens.planId),
             ne(kitchens.planId, 'trial'),
@@ -83,7 +105,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       )
 
     activeKitchens.forEach(k => {
-      if (k.city) activeCitiesSet.add(k.city.toLowerCase());
+      if (k.city) {
+        const key = k.city.toLowerCase();
+        cityKitchenCounts.set(key, (cityKitchenCounts.get(key) ?? 0) + 1);
+      }
     });
 
     kitchenPages = activeKitchens
@@ -99,12 +124,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Sitemap still valid without kitchen pages
   }
 
-  const cityPages: MetadataRoute.Sitemap = Array.from(activeCitiesSet).map(city => ({
+  const cityPages: MetadataRoute.Sitemap = Array.from(cityKitchenCounts.entries())
+    // Must match isCityIndexable() in app/city/[city]/page.tsx — never list noindex pages
+    .filter(([city, count]) => count >= (MIN_KITCHENS_FOR_INDEX[city] ?? 1))
+    .map(([city]) => ({
       url: `${BASE_URL}/city/${encodeURIComponent(city)}`,
       lastModified: new Date(),
       changeFrequency: 'daily' as const,
       priority: 0.85,
-  }))
+    }))
 
   // ══ VANITY KEYWORD PAGES ══
   // Removed to prevent cannibalization and doorway pages.

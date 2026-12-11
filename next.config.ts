@@ -106,6 +106,7 @@ const nextConfig: NextConfig = {
       { source: '/homemade-food-delivery-lahore', destination: '/city/lahore', permanent: true },
       { source: '/daily-lunch-delivery-lahore', destination: '/city/lahore', permanent: true },
       { source: '/lunch-box-service-lahore', destination: '/city/lahore', permanent: true },
+      { source: '/become-a-home-cook', destination: '/become-a-cook', permanent: true },
     ];
   },
 };

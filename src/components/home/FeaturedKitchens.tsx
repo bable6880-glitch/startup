@@ -23,9 +23,9 @@ type Kitchen = {
     lng?: number | null;
 };
 
-export function FeaturedKitchens() {
-    const [kitchens, setKitchens] = useState<Kitchen[]>([]);
-    const [loading, setLoading] = useState(true);
+export function FeaturedKitchens({ initialKitchens }: { initialKitchens?: Kitchen[] }) {
+    const [kitchens, setKitchens] = useState<Kitchen[]>(initialKitchens ?? []);
+    const [loading, setLoading] = useState(!(initialKitchens && initialKitchens.length > 0));
     const searchParams = useSearchParams();
     const city = searchParams.get('city') ?? 'all';
     const { location } = useLocation();
@@ -73,9 +73,11 @@ export function FeaturedKitchens() {
             <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
                 <div className="text-center mb-10">
                     <h2 className="text-2xl font-bold text-neutral-900 sm:text-3xl dark:text-neutral-50">
-                        Featured Kitchens
+                        Featured Home Kitchens
                     </h2>
-                    <p className="mt-2 text-neutral-500 dark:text-neutral-400">Top-rated home kitchens near you</p>
+                    <p className="mt-2 text-neutral-500 dark:text-neutral-400">
+                        Home kitchens that cooks and customers recommend.
+                    </p>
                 </div>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {[1, 2, 3].map((i) => (
@@ -92,10 +94,10 @@ export function FeaturedKitchens() {
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
                 <h2 className="text-2xl font-bold text-neutral-900 sm:text-3xl dark:text-neutral-50 capitalize">
-                    {city !== 'all' ? `${city.replace('-', ' ')} Kitchens` : '✨ Featured Kitchens'}
+                    {city !== 'all' ? `${city.replace('-', ' ')} Home Kitchens` : 'Featured Home Kitchens'}
                 </h2>
                 <p className="mt-2 text-neutral-500 dark:text-neutral-400">
-                    {city !== 'all' ? 'Top-rated home kitchens in your selected city' : 'Top-rated home kitchens handpicked for you'}
+                    {city !== 'all' ? 'Home kitchens in your selected city.' : 'Home kitchens that cooks and customers recommend.'}
                 </p>
             </div>
 
@@ -177,16 +179,22 @@ export function FeaturedKitchens() {
                                 </div>
                             )}
 
-                            {/* Rating */}
+                            {/* Rating (only show numeric rating if real reviews exist) */}
                             <div className="mt-3 flex items-center justify-between">
                                 <div className="flex items-center gap-1.5">
-                                    <span className="text-amber-400">★</span>
-                                    <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-                                        {Number(kitchen.avgRating) > 0 ? Number(kitchen.avgRating).toFixed(1) : "New"}
-                                    </span>
-                                    {kitchen.reviewCount > 0 && (
-                                        <span className="text-xs text-neutral-400 dark:text-neutral-500">
-                                            ({kitchen.reviewCount})
+                                    {kitchen.reviewCount > 0 && Number(kitchen.avgRating) > 0 ? (
+                                        <>
+                                            <span className="text-amber-400">★</span>
+                                            <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                                                {Number(kitchen.avgRating).toFixed(1)}
+                                            </span>
+                                            <span className="text-xs text-neutral-400 dark:text-neutral-500">
+                                                ({kitchen.reviewCount})
+                                            </span>
+                                        </>
+                                    ) : (
+                                        <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                                            Home kitchen
                                         </span>
                                     )}
                                 </div>

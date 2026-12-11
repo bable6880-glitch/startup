@@ -52,6 +52,28 @@ export function buildWebsiteSchema() {
   };
 }
 
+export function buildServiceSchema(service: {
+  name: string;
+  serviceType: string;
+  description: string;
+  url: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    serviceType: service.serviceType,
+    description: service.description,
+    url: service.url,
+    areaServed: { '@type': 'Country', name: 'Pakistan' },
+    provider: {
+      '@type': 'Organization',
+      name: 'Smart Tiffin',
+      url: BASE_URL,
+    },
+  };
+}
+
 export function buildBreadcrumbSchema(items: { name: string; url: string }[]) {
   return {
     '@context': 'https://schema.org',

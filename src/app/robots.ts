@@ -16,7 +16,9 @@ export default function robots(): MetadataRoute.Robots {
           '/become-a-cook',// cook sign-up
           '/terms',        // legal
           '/privacy',      // legal
-          '/premium',      // premium plans page
+          '/monthly-tiffin-plans',
+          '/office-lunch-delivery',
+          '/tiffin-service-for-students',
         ],
         disallow: [
           // Auth — no SEO value
