@@ -17,6 +17,7 @@ import ReviewList from "@/components/reviews/ReviewList";
 import RatingBreakdown from "@/components/reviews/RatingBreakdown";
 import WriteKitchenReviewAction from "@/components/reviews/WriteKitchenReviewAction";
 import { isKitchenEffectivelyLocked } from "@/lib/utils/trial-lock";
+import { WHATSAPP_ENABLED } from "@/config/features";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -306,7 +307,7 @@ async function KitchenContent({ id }: { id: string }) {
                         </div>
 
                         {/* Phase 7: WhatsApp CTA */}
-                        {kitchen.contactWhatsapp && (
+                        {WHATSAPP_ENABLED && kitchen.contactWhatsapp && (
                             <div className="mt-5">
                                 <a
                                     href={`https://wa.me/${kitchen.contactWhatsapp.replace(/[^0-9]/g, "").replace(/^0/, "92")}`}

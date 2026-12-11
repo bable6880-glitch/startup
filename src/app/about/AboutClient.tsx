@@ -368,11 +368,11 @@ export default function AboutClient() {
                         <form className="w-full space-y-4">
                             <div className="flex flex-col gap-2">
                                 <Label htmlFor="name">Name</Label>
-                                <Input id="name" type="text" placeholder="John Doe" />
+                                <Input id="name" type="text" placeholder="xyz99" />
                             </div>
                             <div className="flex flex-col gap-2">
                                 <Label htmlFor="email">Email</Label>
-                                <Input id="email" type="email" placeholder="john@example.com" />
+                                <Input id="email" type="email" placeholder="xyz@example.com" />
                             </div>
                             <div className="flex flex-col gap-2">
                                 <Label htmlFor="phone">Phone</Label>

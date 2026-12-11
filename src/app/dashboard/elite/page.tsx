@@ -413,9 +413,11 @@ export default function EliteDashboardPage() {
                                 Priority 24/7 support line. Current manager: <strong>Sarah Ahmad</strong>.
                             </p>
                         </div>
-                        <a href="https://wa.me/923000000000" target="_blank" rel="noreferrer" className="shrink-0 px-4 py-2 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-900 dark:text-white text-sm font-semibold rounded-lg transition-colors">
-                            Message Sarah
-                        </a>
+                        {WHATSAPP_ENABLED && (
+                            <a href="https://wa.me/923000000000" target="_blank" rel="noreferrer" className="shrink-0 px-4 py-2 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-900 dark:text-white text-sm font-semibold rounded-lg transition-colors">
+                                Message Sarah
+                            </a>
+                        )}
                     </div>
 
                     <div className="p-6 flex items-start justify-between gap-4">
