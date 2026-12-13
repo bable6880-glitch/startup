@@ -5,4 +5,4 @@
  * Elite dashboard support link). Temporarily disabled.
  * Cooks can still save a WhatsApp number in their profile; it is simply not shown.
  */
-export const WHATSAPP_ENABLED = false;
+// export const WHATSAPP_ENABLED = true;
