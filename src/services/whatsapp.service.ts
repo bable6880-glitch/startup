@@ -56,6 +56,12 @@ export async function sendWhatsAppNotification(
     phoneNumber: string,
     message: string
 ): Promise<boolean> {
+    // 🔒 Feature disabled globally
+    if (!WHATSAPP_FEATURE_ENABLED) {
+        logger.debug("WhatsApp notification skipped: feature is disabled", { kitchenId });
+        return false;
+    }
+
     try {
         const access = await getKitchenPlanAccess(kitchenId);
 
@@ -129,6 +135,12 @@ export async function sendWhatsAppTemplate(
     languageCode: string = "en",
     parameters: string[] = []
 ): Promise<boolean> {
+    // 🔒 Feature disabled globally
+    if (!WHATSAPP_FEATURE_ENABLED) {
+        logger.debug("WhatsApp template skipped: feature is disabled", { kitchenId, templateName });
+        return false;
+    }
+
     try {
         const access = await getKitchenPlanAccess(kitchenId);
 

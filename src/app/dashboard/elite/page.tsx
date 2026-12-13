@@ -7,6 +7,7 @@ import { usePlanAccess, isPlanAtLeast } from '@/hooks/use-plan-access';
 import { PlanBadge } from '@/components/plans/PlanBadge';
 import { useKitchenSSE } from '@/hooks/use-kitchen-sse';
 import Link from 'next/link';
+import { WHATSAPP_ENABLED } from '@/config/features';
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
