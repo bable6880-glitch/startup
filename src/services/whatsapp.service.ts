@@ -4,14 +4,13 @@ import { getKitchenPlanAccess } from "@/lib/plans/plan-access";
 /**
  * WhatsApp Business Cloud API Service
  * 
- * ⚠️ FEATURE DISABLED ⚠️
- * This service is currently disabled via the WHATSAPP_FEATURE_ENABLED flag.
- * All WhatsApp notification functions will return false without attempting to send.
+ * ✅ FEATURE ENABLED ✅
+ * This service is active and will send WhatsApp notifications based on:
+ * - Kitchen plan access (auto_whatsapp feature)
+ * - Environment configuration (META_WHATSAPP_TOKEN set)
  * 
- * To re-enable:
- * 1. Set WHATSAPP_FEATURE_ENABLED = true below
- * 2. Configure META_WHATSAPP_TOKEN and META_WHATSAPP_PHONE_ID in .env
- * 3. Register template messages in Meta Business Manager
+ * To disable:
+ * 1. Set WHATSAPP_FEATURE_ENABLED = false below
  * 
  * Uses Meta WhatsApp Business API for real message delivery.
  * Falls back to mock logging when META_WHATSAPP_TOKEN is not configured.
@@ -24,9 +23,9 @@ import { getKitchenPlanAccess } from "@/lib/plans/plan-access";
  */
 
 // ══════════════════════════════════════════════════════════════════════════════
-// 🔒 MASTER KILL SWITCH - Set to false to completely disable WhatsApp feature
+// ✅ MASTER SWITCH - Set to false to completely disable WhatsApp feature
 // ══════════════════════════════════════════════════════════════════════════════
-const WHATSAPP_FEATURE_ENABLED = false;
+const WHATSAPP_FEATURE_ENABLED = true;
 
 const WHATSAPP_API_URL = "https://graph.facebook.com/v19.0";
 const META_WHATSAPP_TOKEN = process.env.META_WHATSAPP_TOKEN;

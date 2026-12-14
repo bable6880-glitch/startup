@@ -91,8 +91,14 @@ These environment variables are **not set** and **not required**:
 
 ## How to Re-enable (If Needed)
 
-### Step 1: Enable the Kill Switch
-**File**: `src/services/whatsapp.service.ts`
+### Step 1: Enable Both Kill Switches
+
+**A. UI Elements** (`src/config/features.ts`):
+```typescript
+export const WHATSAPP_ENABLED = true; // Change to true
+```
+
+**B. API Service** (`src/services/whatsapp.service.ts`):
 ```typescript
 const WHATSAPP_FEATURE_ENABLED = true; // Change to true
 ```
